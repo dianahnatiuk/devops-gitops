@@ -17,7 +17,10 @@ spec:
     namespace: devops-app
   syncPolicy:
     automated:
-      prune: true # selfHeal додамо в п. 6
-selfHeal: true
+      prune: true
+      selfHeal: true
+    retry:
+      limit: 5
+      backoff: {duration: 10s, factor: 2, maxDuration: 3m}
     syncOptions:
       - CreateNamespace=true
